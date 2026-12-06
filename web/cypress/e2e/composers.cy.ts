@@ -94,11 +94,8 @@ describe('Composers page', () => {
   })
 
   it('system composers cannot be deleted', () => {
-    cy.contains('Ludwig van Beethoven').within(() => {
+    cy.contains('tr', 'Ludwig van Beethoven').within(() => {
       cy.contains('system')
-    })
-    // System composers should not have a delete button
-    cy.contains('Ludwig van Beethoven').within(() => {
       cy.contains('button', /delete/i).should('not.exist')
     })
   })

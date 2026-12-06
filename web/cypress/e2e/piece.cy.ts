@@ -87,7 +87,7 @@ describe('Add Piece form', () => {
   it('saves the default start date', () => {
     cy.get('input[type="text"], input:not([type])').first().type('Test Piece')
     cy.get('select').first().select('Ludwig van Beethoven')
-    cy.contains('label', /started at/i).parent().find('input').should('not.have.value', '')
+    cy.get('button[data-dates-input]').should('not.contain', 'Pick a date')
     cy.get('button[type="submit"]').click()
     cy.url().should('match', /\/pieces\/\d+$/)
     cy.contains('td', /^Started$/).parent().should('not.contain', '—')
