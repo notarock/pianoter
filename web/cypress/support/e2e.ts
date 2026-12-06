@@ -39,6 +39,11 @@ declare global {
     interface Chainable {
       registerAndLogin(username?: string, password?: string): Chainable<string>
       loginAs(username: string, password?: string): Chainable<void>
+      getStatusSelect(): Chainable<JQuery<HTMLSelectElement>>
+      getComposerSelect(): Chainable<JQuery<HTMLSelectElement>>
+      getGroupBySelect(): Chainable<JQuery<HTMLSelectElement>>
     }
   }
 }
+
+export {}

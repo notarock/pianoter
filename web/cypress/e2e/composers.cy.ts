@@ -103,10 +103,11 @@ describe('Composers page', () => {
     })
   })
 
-  it('adding a duplicate composer shows an error', () => {
+  it('can add a composer with the same name as a system composer', () => {
     cy.contains('button', /add composer/i).click()
     cy.get('input[placeholder*="name" i]').type('Ludwig van Beethoven')
     cy.contains('button', /^add$/i).click()
-    cy.contains(/already exists|error|conflict/i)
+    cy.get('tr').filter(':contains("Ludwig van Beethoven")').should('have.length', 2)
+    cy.get('tr').filter(':contains("Ludwig van Beethoven")').filter(':has(button)').should('have.length', 1)
   })
 })

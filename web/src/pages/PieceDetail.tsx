@@ -91,7 +91,9 @@ export default function PieceDetail() {
         <Table.Tbody>
           <Table.Tr>
             <Table.Td c="dimmed" pr="xl">{t('pieceDetail.colComposer')}</Table.Td>
-            <Table.Td>{piece.composer?.name ?? '—'}</Table.Td>
+            <Table.Td>{piece.composer
+              ? <Anchor component={Link} to={`/composers/${piece.composer.id}`}>{piece.composer.name}</Anchor>
+              : '—'}</Table.Td>
           </Table.Tr>
           {piece.opus && (
             <Table.Tr>

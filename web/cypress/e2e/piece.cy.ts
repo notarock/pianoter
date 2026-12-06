@@ -36,8 +36,8 @@ describe('Add Piece form', () => {
   it('submitting with all fields filled creates piece and navigates to detail', () => {
     cy.get('input[type="text"], input:not([type])').first().type('Moonlight Sonata')
     cy.get('select').first().select('Ludwig van Beethoven')
-    cy.get('input[placeholder*="opus" i]').type('27')
-    cy.get('input[placeholder*="number" i]').type('2')
+    cy.contains('label', /^opus$/i).parent().find('input').type('27')
+    cy.contains('label', /^number$/i).parent().find('input').type('2')
     cy.get('input[type="number"]').clear().type('7')
     cy.get('select').eq(1).select('active')
     cy.get('button[type="submit"]').click()
@@ -84,20 +84,20 @@ describe('Add Piece form', () => {
     cy.contains('option', /Chopin/i)
   })
 
-  it('can set a start date using the date picker', () => {
+  it('saves the default start date', () => {
     cy.get('input[type="text"], input:not([type])').first().type('Test Piece')
     cy.get('select').first().select('Ludwig van Beethoven')
-    // The date input exists
-    cy.get('input[placeholder*="date" i], input[placeholder*="start" i]').should('exist')
+    cy.contains('label', /started at/i).parent().find('input').should('not.have.value', '')
     cy.get('button[type="submit"]').click()
     cy.url().should('match', /\/pieces\/\d+$/)
+    cy.contains('td', /^Started$/).parent().should('not.contain', '—')
   })
 
   it('can set opus and number fields', () => {
     cy.get('input[type="text"], input:not([type])').first().type('Opus Test')
     cy.get('select').first().select('Ludwig van Beethoven')
-    cy.get('input[placeholder*="opus" i]').type('27 bis')
-    cy.get('input[placeholder*="number" i]').type('3')
+    cy.contains('label', /^opus$/i).parent().find('input').type('27 bis')
+    cy.contains('label', /^number$/i).parent().find('input').type('3')
     cy.get('button[type="submit"]').click()
     cy.url().should('match', /\/pieces\/\d+$/)
     cy.contains('h1', 'Opus Test')
@@ -208,7 +208,7 @@ describe('Piece Detail page', () => {
 
   it('can delete the piece', () => {
     cy.contains('button', /delete/i).click()
-    // After delete, should redirect to repertoire
+    cy.get('[role="dialog"]').contains('button', /delete/i).click()
     cy.url().should('include', '/repertoire')
     cy.contains('Moonlight Sonata').should('not.exist')
   })

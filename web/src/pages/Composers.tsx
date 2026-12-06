@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
 import {
-  Title, Group, Button, Badge, Text,
+  Title, Group, Button, Badge, Text, Anchor,
   Checkbox, TextInput, NativeSelect, Stack, Tooltip,
 } from '@mantine/core'
 import { DataTable, type DataTableSortStatus } from 'mantine-datatable'
@@ -144,7 +145,7 @@ export default function Composers() {
             sortable: true,
             render: c => (
               <Group gap="xs">
-                {c.name}
+                <Anchor component={Link} to={`/composers/${c.id}`} c="dark">{c.name}</Anchor>
                 {c.user_id === 0 && (
                   <Tooltip label={t('composers.systemTooltip')} withArrow>
                     <Badge size="xs" color="gray" variant="light">{t('composers.systemBadge')}</Badge>

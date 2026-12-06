@@ -52,10 +52,9 @@ describe('Dashboard', () => {
   })
 
   it('shows stat cards with zero counts when no pieces exist', () => {
-    cy.contains('h2', /wishlist/i)
-    cy.contains('h2', /learning/i)
-    cy.contains('h2', /active/i)
-    cy.contains('h2', /shelved/i)
+    for (const status of ['Wishlist', 'Learning', 'Active', 'Shelved']) {
+      cy.contains('.mantine-Card-root', status).should('contain', '0')
+    }
   })
 })
 
