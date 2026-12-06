@@ -1,5 +1,7 @@
-import '@testing-library/jest-dom'
+import '@testing-library/jest-dom/vitest'
 import './i18n'
+
+Object.defineProperty(document, 'fonts', { value: new EventTarget() })
 
 // jsdom doesn't implement window.matchMedia or ResizeObserver — mock both for Mantine.
 window.ResizeObserver = class ResizeObserver {
