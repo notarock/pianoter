@@ -6,7 +6,7 @@ RUN go mod download
 COPY . .
 RUN CGO_ENABLED=0 GOOS=linux GOARCH=$TARGETARCH go build -o pianoter .
 
-FROM alpine:3.24
+FROM alpine:3.25
 WORKDIR /app
 COPY --from=builder --chmod=755 /app/pianoter .
 EXPOSE 8080
